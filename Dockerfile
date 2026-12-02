@@ -3,9 +3,9 @@ FROM alpine:3.17 as downloader
 ARG HCLOUD_VERSION=1.71.0
 
 RUN apk update &&       \
-    apk add --no-cache curl jq
+    apk add --no-cache curl
 
-RUN curl -fSsL `curl -fSsL https://api.github.com/repos/hetznercloud/cli/releases/tags/v$HCLOUD_VERSION | jq --raw-output '.assets[] | select(.name | test(".*-linux-amd64.tar.gz")).browser_download_url'` -o /tmp/hcloud-linux-amd64.tar.gz && \
+RUN curl -fSsL https://github.com/hetznercloud/cli/releases/download/v$HCLOUD_VERSION/hcloud-linux-amd64.tar.gz -o /tmp/hcloud-linux-amd64.tar.gz && \
     tar xzf /tmp/hcloud-linux-amd64.tar.gz -C /tmp && \
     ls -la /tmp/ && \
     chmod +x /tmp/hcloud
