@@ -1,6 +1,6 @@
 FROM alpine:3.17 as downloader
 
-ARG HCLOUD_VERSION=1.71.0
+ARG HCLOUD_VERSION=1.72.0
 
 RUN apk update &&       \
     apk add --no-cache curl
